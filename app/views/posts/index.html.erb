@@ -1,0 +1,16 @@
+<% content_for :title, "Posts" %>
+
+<h2>Posts</h2>
+
+<div id="posts">
+  <% if @posts.any? %>
+    <% @posts.each do |post| %>
+      <article class="post-card">
+        <%= render post %>
+        <p><%= link_to "Read post", post %></p>
+      </article>
+    <% end %>
+  <% else %>
+    <p class="empty-state">No posts yet. Create your first one to start the blog.</p>
+  <% end %>
+</div>
